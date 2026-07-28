@@ -1,0 +1,1 @@
+VALID_EMAIL = "test_email@yandex.ru"
