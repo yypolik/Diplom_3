@@ -1,6 +1,7 @@
 import allure
 from pages.base_page import BasePage
 from locators.profile_page_locators import ProfilePageLocators
+from selenium.common.exceptions import TimeoutException
 
 class ProfilePage(BasePage):
     @allure.step("Переход в раздел 'История заказов'")
@@ -17,10 +18,16 @@ class ProfilePage(BasePage):
 
     @allure.step("Проверка отображения страницы профиля")
     def is_profile_page_displayed(self):
-        self.wait_for_visibility_element(ProfilePageLocators.EXIT_BUTTON)
-        return True
+        try:
+            self.wait_for_visibility_element(ProfilePageLocators.EXIT_BUTTON)
+            return True
+        except TimeoutException:
+            return False
 
     @allure.step("Проверка отображения истории заказов")
     def is_order_history_displayed(self):
-        element = self.wait_for_presence_of_element(ProfilePageLocators.ORDER_HISTORY_CONTAINER)
-        return element is not None
+        try:
+            self.wait_for_presence_of_element(ProfilePageLocators.ORDER_HISTORY_CONTAINER)
+            return True
+        except TimeoutException:
+            return False

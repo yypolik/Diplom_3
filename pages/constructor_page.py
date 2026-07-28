@@ -2,6 +2,7 @@ import allure
 from pages.base_page import BasePage
 from locators.constructor_page_locators import ConstructorPageLocators
 from selenium.webdriver.support.wait import WebDriverWait
+from selenium.common.exceptions import TimeoutException
 
 class ConstructorPage(BasePage):
     @allure.step("Клик по ингредиенту")
@@ -14,13 +15,19 @@ class ConstructorPage(BasePage):
 
     @allure.step("Проверка видимости модального окна ингредиента")
     def is_ingredient_modal_displayed(self):
-        self.wait_for_visibility_element(ConstructorPageLocators.INGREDIENT_MODAL)
-        return True
+        try:
+            self.wait_for_visibility_element(ConstructorPageLocators.INGREDIENT_MODAL)
+            return True
+        except TimeoutException:
+            return False
 
     @allure.step("Проверка закрытия модального окна ингредиента")
     def is_ingredient_modal_closed(self):
-        self.wait_for_invisibility_element(ConstructorPageLocators.INGREDIENT_MODAL)
-        return True
+        try:
+            self.wait_for_invisibility_element(ConstructorPageLocators.INGREDIENT_MODAL)
+            return True
+        except TimeoutException:
+            return False
 
     @allure.step("Добавление ингредиента в корзину")
     def add_ingredient_to_basket(self):
@@ -44,13 +51,19 @@ class ConstructorPage(BasePage):
 
     @allure.step("Проверка отображения конструктора бургеров")
     def is_constructor_page_displayed(self):
-        self.wait_for_visibility_element(ConstructorPageLocators.CONSTRUCTOR_BASKET)
-        return True
+        try:
+            self.wait_for_visibility_element(ConstructorPageLocators.CONSTRUCTOR_BASKET)
+            return True
+        except TimeoutException:
+            return False
 
     @allure.step("Проверка видимости модального окна успешного заказа")
     def is_order_success_modal_displayed(self):
-        self.wait_for_visibility_element(ConstructorPageLocators.ORDER_SUCCESS_MODAL)
-        return True
+        try:
+            self.wait_for_visibility_element(ConstructorPageLocators.ORDER_SUCCESS_MODAL)
+            return True
+        except TimeoutException:
+            return False
 
     @allure.step("Ожидаем изменения счетчика ингредиента")
     def wait_for_counter_to_increase(self, initial_count):

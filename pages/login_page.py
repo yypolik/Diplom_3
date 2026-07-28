@@ -1,6 +1,7 @@
 import allure
 from pages.base_page import BasePage
 from locators.login_page_locators import LoginPageLocators
+from selenium.common.exceptions import TimeoutException
 
 class LoginPage(BasePage):
     @allure.step("Клик по кнопке 'Восстановить пароль'")
@@ -15,5 +16,8 @@ class LoginPage(BasePage):
 
     @allure.step("Проверка отображения страницы авторизации")
     def is_login_page_displayed(self):
-        self.wait_for_visibility_element(LoginPageLocators.LOGIN_BUTTON)
-        return True
+        try:
+            self.wait_for_visibility_element(LoginPageLocators.LOGIN_BUTTON)
+            return True
+        except TimeoutException:
+            return False

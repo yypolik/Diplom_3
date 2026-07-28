@@ -1,6 +1,7 @@
 import allure
 from pages.base_page import BasePage
 from locators.order_feed_locators import OrderFeedLocators
+from selenium.common.exceptions import TimeoutException
 
 class OrderFeedPage(BasePage):
     @allure.step("Клик по первому заказу в ленте")
@@ -21,10 +22,16 @@ class OrderFeedPage(BasePage):
 
     @allure.step("Проверка отображения страницы 'Лента заказов'")
     def is_order_feed_page_displayed(self):
-        self.wait_for_visibility_element(OrderFeedLocators.ORDERS_ALL_TIME_COUNTER)
-        return True
+        try:
+            self.wait_for_visibility_element(OrderFeedLocators.ORDERS_ALL_TIME_COUNTER)
+            return True
+        except TimeoutException:
+            return False
 
     @allure.step("Проверка отображения деталей заказа")
     def is_order_details_modal_displayed(self):
-        self.wait_for_visibility_element(OrderFeedLocators.ORDER_DETAILS_MODAL)
-        return True
+        try:
+            self.wait_for_visibility_element(OrderFeedLocators.ORDER_DETAILS_MODAL)
+            return True
+        except TimeoutException:
+            return False
